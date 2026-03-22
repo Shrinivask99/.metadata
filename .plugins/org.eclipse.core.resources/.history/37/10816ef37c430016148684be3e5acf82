@@ -1,0 +1,29 @@
+package BrowserTest;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.Test;
+
+public class UploadFileusingAutoit {
+
+	WebDriver driver;
+
+	@Test
+	public void setup() {
+		//Chrome
+		//System.setProperty("webdriver.chrome.driver", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe");
+		//WebDriver driver = new ChromeDriver();
+		
+		//ie		
+		System.setProperty("webdriver.ie.driver", "C:\\Program Files\\Internet Explorer\\iexplore.exe");
+		WebDriver driver = new InternetExplorerDriver();
+		
+		//driver.get("http://www.google.com");
+		
+		//System.out.println("Title :: "+driver.getTitle());
+		driver.get("file:///F:\\Workspace_Java\\TestSampalCode\\TestFiles\\UploadFile.html");
+		//driver.findElement(By.cssSelector("#1")).click();
+	}
+}

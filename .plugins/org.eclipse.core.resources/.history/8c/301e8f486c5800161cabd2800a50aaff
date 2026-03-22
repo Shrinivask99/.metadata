@@ -1,0 +1,14 @@
+package com.myfirst.wsServer;
+
+import javax.xml.ws.Endpoint;
+
+public class runService {
+
+	public static void main(String[] args) {
+		
+		System.out.println("SayHello Web Service Started");
+		Endpoint.publish("http://localhost:8080/", implementor)
+
+	}
+
+}

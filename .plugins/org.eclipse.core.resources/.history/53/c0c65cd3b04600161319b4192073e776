@@ -1,0 +1,260 @@
+package MobileAppTest;
+
+import java.io.IOException;
+
+/*public class startAppium {
+
+	public static void main(String args[]) {
+
+		try {
+			String AppiumStartCmd = "\"c:/Program Files (x86)/Appium/node.exe\" \"c:/Program Files (x86)/Appium/node_modules/appium/bin/appium.js\" --no-reset --local-timezone";
+			System.out.println("AppiumStartCmd : "+ AppiumStartCmd);
+			Process p = Runtime.getRuntime().exec(AppiumStartCmd);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+	}
+
+}*/
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.testng.annotations.Optional;
+
+/**
+ * A simple code example on how to start/stop the Appium server programmatically
+ * using Java. For a complete guide please refer to https://www.linkedin.com/pulse/startstop-appium-server-programmatically-using-java-hassan-radi
+ *
+ * @author Hassan Radi
+ */
+public class StartStopAppium {
+
+	/**
+	 * Starting the Appium server assuming that Appium file are located in
+	 * the following directory: "C:/Appium". Change the next three variables
+	 * to match your Appium binary location and server configurations.
+	 */
+
+	static String AppiumHome = null;
+	//static String AppiumNodeFilePath = AppiumHome + "/node.exe";
+	static String HostIp = null;
+	static String AppiumJS = AppiumHome + "/node_modules/appium/bin/appium.js";;
+	static String AppiumConfigurations = "--no-reset --local-timezone";
+	static String Port = "4723";
+	static String Command = null;
+	//"\""+AppiumHomePath+"\\node.exe lib\\server\\main.js\""+" --address "+HostIp+" --port "+Port+" "+AppiumServerConfigurations;
+
+	/*public StartStopAppium() {
+		System.out.println("\n========== Default Constructor ===========\n");
+
+		//AppiumNodeFilePath = "c:/Program Files (x86)/Appium/node.exe";
+		//AppiumJavaScriptServerFile = "c:/Program Files (x86)/Appium/node_modules/appium/bin/appium.js";
+
+	}*/
+
+	/*public StartStopAppium(String AppiumDirPath) {
+		System.out.println("\n========== Default Constructor ===========\n"+AppiumDirPath);
+		AppiumHomePath = AppiumDirPath;
+		System.out.println("\nAppium Directry Path : "+AppiumDirPath);
+
+		AppiumNodeFilePath = AppiumDirPath +"/node.exe";
+		System.out.println("AppiumNodeFilePath >> "+ AppiumNodeFilePath);
+		AppiumJavaScriptServerFile = AppiumDirPath +"/node_modules/appium/bin/appium.js";	
+	}*/
+	/*public StartStopAppium(String AppiumDirPath, String port) {
+
+		System.out.println("\n========== Default Constructor ===========\n"+"Appium Directry Path : "+AppiumDirPath+" & Port : "+port);
+		AppiumHomePath = AppiumDirPath;
+		AppiumNodeFilePath = AppiumDirPath +"/node.exe";
+		AppiumJavaScriptServerFile = AppiumDirPath +"/node_modules/appium/bin/appium.js";
+		AppiumServerPortNumber = port;
+	}*/
+	public StartStopAppium(String AppiumHomePath, String HostIp, String port, String Configurations) 
+	{
+		if ((!(AppiumHomePath.equals(""))) && (AppiumHomePath != null)){
+			System.out.println("YES");
+		}
+		
+		//System.out.println("\nAppium Directry Path : "+AppiumDirPath+" ,Port : "+port+"Configurations : "+ Configurations);
+		Command = ((!(AppiumHomePath.equals(""))) && (AppiumHomePath != null)) ? "\""+AppiumHomePath : "\""+"c:/Program Files (x86)/Appium";
+		Command = Command+"\\node.exe lib\\server\\main.js\"";
+		//if ((AppiumHomePath != "") || (AppiumHomePath != null)){
+		
+		//System.out.println("Command :: "+Command);
+		Command = Command + (((!(HostIp.equals(""))) && (HostIp != null)) ? " "+"--address "+HostIp : " "+"--address "+"127.0.0.1");
+		//System.out.println("Command :: "+Command);
+		Command = Command + (((!(Port.equals(""))) && (Port != null)) ? " "+"--port "+Port : " "+"--port "+"4723");
+		//System.out.println("Command :: "+Command);
+		Command = Command + (((!(Configurations.equals(""))) && (Configurations != null)) ? " "+Configurations : " "+"--no-reset --local-timezone");
+
+		/*if ((HostIp != "") || (HostIp != null)){
+			Command = Command+" "+"--address "+HostIp;
+		}
+		if ((Port != "") || (Port != null)){
+			Command = Command+" "+"--port "+Port;
+		}
+		if ((Configurations != "") || (Configurations != null)){
+			Command = Command+" "+Configurations;
+		}*/
+		//}
+
+		//Command = "\""+AppiumHomePath+"\\node.exe lib\\server\\main.js\""+" --address "+HostIp+" --port "+Port+" "+Configurations;
+		System.out.println("Command :: "+Command);
+		System.out.println();
+
+		//if (port.equals(""))
+		/*AppiumHomePath = AppiumDirPath;
+		AppiumNodeFilePath = AppiumDirPath +"/node.exe";
+		AppiumJavaScriptServerFile = AppiumDirPath +"/node_modules/appium/bin/appium.js";
+		AppiumServerPortNumber = port;
+		AppiumServerConfigurations  = Configurations;*/
+	}
+
+	public void stopAppium() {
+		/**
+		 * Stopping the Appium server. Uncomment the following lines and make
+		 * sure to provide the Appium server port number to be able to
+		 * successfully stop the Appium server.
+		 */
+		executeCommand("cmd /c echo off & FOR /F \"usebackq tokens=5\" %a in"
+				+ " (`netstat -nao ^| findstr /R /C:\"" + Port + "\"`) do (FOR /F \"usebackq\" %b in"
+				+ " (`TASKLIST /FI \"PID eq %a\" ^| findstr /I node.exe`) do taskkill /F /PID %a)");
+	}
+
+	public void startAppium() throws InterruptedException {
+		//stopAppium();
+
+		Thread.sleep(2000);
+		//System.out.println(" startAppium >>> "+"\"" + AppiumNodeFilePath + "\" \"" + AppiumJavaScriptServerFile + "\"  " + AppiumServerConfigurations);
+		System.out.println("Start appium : "+ Command);
+		executeCommand(Command);
+		//executeCommand("\"" + AppiumNodeFilePath + "\" \"" + AppiumJavaScriptServerFile + "\"  " + AppiumServerConfigurations);
+	}
+	/**
+	 * Executes a command line command using Java's Process class.
+	 * @param command A String representation of the command line to execute.
+	 */
+	private static void executeCommand(String command) {
+		String s = null;
+
+		try {
+			Process p = Runtime.getRuntime().exec(command);
+			BufferedReader stdInput = new BufferedReader(new InputStreamReader(p.getInputStream()));
+			BufferedReader stdError = new BufferedReader(new InputStreamReader(p.getErrorStream()));
+
+			// read the output from the command
+			System.out.println("Standard output of the command:\n");
+			while ((s = stdInput.readLine()) != null) {
+				System.out.println(s);
+			}
+
+			// read any errors from the attempted command
+			System.out.println("Standard error of the command (if any):\n");
+			while ((s = stdError.readLine()) != null) {
+				System.out.println(s);
+			}
+		} catch (IOException e) {
+			System.out.println("exception happened: ");
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * @param args the command line arguments
+	 * @throws InterruptedException 
+	 */
+	public static void main(String[] args) throws InterruptedException {
+		
+		/*List<String> list = new ArrayList<>();
+		
+		for (String s: args) {
+			
+			System.out.println("Arg : "+list);
+		}
+		
+		if ((args.length > 1) && ( args.length < 4)){
+			for (int i = 1; i < 4; i++) {
+				list.add(args[i]);
+			}
+			//StartStopAppium SA = new StartStopAppium(, "", "", "");
+		}
+		
+		for (int i = 0; i < 4; i++) {
+			System.out.println(" >>>>>>>>>>> "+ list.get(i));
+		}*/
+		
+		System.out.println("Please Enter the java -jar <Appium Folder path> <Port> "+(args.length));
+		//StartStopAppium SA = new StartStopAppium("");
+		StartStopAppium SA = new StartStopAppium("", "", "", "");
+		StartStopAppium SA1 = new StartStopAppium("cccc", "", "", "");
+		StartStopAppium SA5 = new StartStopAppium("cccc", "Host", "", "++++++++");
+		StartStopAppium SA6 = new StartStopAppium("cccc", "Host", "Port", "+++++++++++");
+		StartStopAppium SA66 = new StartStopAppium("cccc", "", "Port", "+++++");
+		StartStopAppium SA17 = new StartStopAppium("cccc", "", "", "++++++++");
+		StartStopAppium SA15 = new StartStopAppium("cccc", "", "", "");
+		StartStopAppium SA2 = new StartStopAppium("", "bbbb", "", "");
+		StartStopAppium SA3 = new StartStopAppium("xxxxx", "", "cccc", "");
+
+		
+
+		
+	}
+
+
+	/*public static void main11(String[] args) throws InterruptedException {
+
+		System.out.println("Please Enter the java -jar <Appium Folder path> <Port> "+(args.length));
+
+		StartStopAppium SA = null;
+
+		for (String s: args) {
+			System.out.println("Arg : "+s);
+		}
+
+		if ((args.length) > 1){
+
+			AppiumNodeFilePath = args[0]+"/node.exe";
+			AppiumJavaScriptServerFile = args[0]+"/node_modules/appium/bin/appium.js";
+
+			SA = new StartStopAppium(args[0]);
+			try{
+
+				if(args[1] != null)
+				{
+					AppiumServerPortNumber = args[1];
+					//SA = new StartStopAppium(args[0], AppiumServerPortNumber);
+				}				
+				if(args[2] != null)
+				{
+					AppiumServerConfigurations = args[2];
+					//SA = new StartStopAppium(args[0], AppiumServerPortNumber, AppiumServerConfigurations);
+				}
+			}catch (ArrayIndexOutOfBoundsException e) {
+				System.out.println("Argumets not mentioned");
+			}
+		}else{
+
+			SA = new StartStopAppium();
+
+			System.out.println("\n==========Default args ===========\n");
+			System.out.println(AppiumNodeFilePath+"\n"+AppiumJavaScriptServerFile+"\n"+AppiumServerConfigurations+"\n"+AppiumServerPortNumber);
+		}
+
+		//StartStopAppium SA = new StartStopAppium("c:/Program Files (x86)/Appium");
+		//SA = new StartStopAppium("c:/Program Files (x86)/Appium", AppiumServerPortNumber);
+		//StartStopAppium SA = new StartStopAppium("c:/Program Files (x86)/Appium", AppiumServerPortNumber, AppiumServerConfigurations);
+		SA.stopAppium();
+		SA.stopAppium();
+		SA.stopAppium();
+		SA.startAppium();
+		//System.out.println("\"" + AppiumNodeFilePath + "\" \"" + AppiumJavaScriptServerFile + "\" " + AppiumServerConfigurations);
+		//executeCommand("\"" + AppiumNodeFilePath + "\" \"" + AppiumJavaScriptServerFile + "\" " + AppiumServerConfigurations);
+	}*/
+
+
+}

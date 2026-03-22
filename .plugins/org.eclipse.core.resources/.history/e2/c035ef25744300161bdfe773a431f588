@@ -1,0 +1,23 @@
+package BrowserTest;
+
+import org.junit.Before;
+import org.junit.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+
+public class UploadFileusingAutoit {
+	
+	WebDriver driver;
+	
+	@Test
+	public void setup() {
+		driver = new FirefoxDriver();
+		driver.get("file:///C:/Users/raghu/Desktop/UploadFile.html");
+		driver.findElement(By.cssSelector("#1"));
+	}
+	
+	
+	
+
+}

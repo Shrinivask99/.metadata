@@ -1,0 +1,101 @@
+package Performance.Example1;
+
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+public class LodingPerformance {
+	WebDriver driver = null;
+	long startTime = 0;
+	long startTimeOfURL = 0;
+
+
+	@BeforeMethod
+	public void Setup() {
+		// create the web Driver
+		/*startTime = System.currentTimeMillis();
+		System.out.println("startTime of test case :: "+startTime);*/
+		if ( driver != null)
+			driver = null;
+		driver = new FirefoxDriver();
+	}
+	
+	@AfterMethod
+	public void teardown() {
+		// Close the launched browser
+		driver.quit();
+
+	}
+
+	@Test
+	public void Test1() {
+		double totalUrlTime = LaunchURL("http://www.google.com");
+		System.out.println("Test1 -> totalUrlTime :: "+ totalUrlTime);
+		
+		// Launch The URL
+		/*startTimeOfURL = System.currentTimeMillis();
+		System.out.println("startTimeOfURL :: "+startTimeOfURL);
+
+		driver.navigate().to("http://www.yahoo.com");
+
+		WebDriverWait wait = new WebDriverWait(driver, 30);
+
+		wait.until(new ExpectedCondition<Boolean>() {
+			public Boolean apply(WebDriver wdriver) {
+				return ((JavascriptExecutor) driver).executeScript(
+						"return document.readyState"
+						).equals("complete");
+			}
+		});
+
+		long endTime   = System.currentTimeMillis();
+		System.out.println("End Time :: "+endTime);
+
+		//Calculate URL launching time in browser
+		long URLLaunch_totalTime = endTime - startTimeOfURL;
+		double URLTotalseconds = URLLaunch_totalTime / 1000.0;
+
+		//Calculate URL launching time in browser
+		long totalTime = endTime - startTime;
+		double Totalseconds = totalTime / 1000.0;
+
+		System.out.println("Total Time taken to launch URL:: "+URLTotalseconds);
+		System.out.println("Overall Time taken :: "+Totalseconds);*/
+
+	}
+
+	public double LaunchURL(String urlstr) {
+		
+		long startTime = System.currentTimeMillis();
+
+		driver.navigate().to(urlstr);
+
+		WebDriverWait wait = new WebDriverWait(driver, 30);
+
+		wait.until(new ExpectedCondition<Boolean>() {
+			public Boolean apply(WebDriver wdriver) {
+				return ((JavascriptExecutor) driver).executeScript(
+						"return document.readyState"
+						).equals("complete");
+			}
+		});
+
+		long endTime   = System.currentTimeMillis();
+		System.out.println("End Time :: "+endTime);
+		
+		double totalTime = (endTime - startTime) / 1000.0;
+		//double Totalseconds = totalTime / 1000.0;
+		
+		//System.out.println("LaunchURL -> totalUrlTime :: "+ totalTime);
+		
+		return totalTime;
+
+
+	}
+
+}

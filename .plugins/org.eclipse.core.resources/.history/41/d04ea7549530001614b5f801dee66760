@@ -1,0 +1,51 @@
+package SocketExample;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.ServerSocket;
+import java.net.Socket;
+
+public class Server {
+
+	public static final int PORT = 4444;
+	public static void main(String[] args) throws IOException {
+		new Server().runServer();
+
+	}
+	public void runServer() throws IOException {
+		@SuppressWarnings("resource")
+		ServerSocket serversock = new ServerSocket(PORT);
+		System.out.println("Server up & Ready .... !!!");
+		while(true){
+			
+			Socket socket = serversock.accept();
+			new ServerThread(socket).start();
+		}
+	}
+	
+	public class ServerThread extends Thread
+	{
+		Socket socket;
+		String message;
+		ServerThread(Socket socket) {
+			this.socket = socket;
+		}
+		@Override
+		public void run() {
+			try {
+				BufferedReader br = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+				while((message = br.readLine()) != null){
+					System.out.println("Socket Read line :: "+ message);
+				}
+				socket.close();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+			
+		}
+		
+	}
+
+
+}

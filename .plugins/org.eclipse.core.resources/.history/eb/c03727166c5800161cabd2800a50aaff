@@ -1,0 +1,10 @@
+package com.myfirst.wsServer;
+
+public class runService {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

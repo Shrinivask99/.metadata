@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy 5 elements to &apos;lib&apos;&#x0D;&#x0A;- Original project: &apos;AUTOMATION&apos;&#x0D;&#x0A;- Destination element: &apos;lib&apos;&#x0D;&#x0A;- Original elements:&#x0D;&#x0A;     selenium-java-2.52.0-srcs.jar&#x0D;&#x0A;     jsr80-1.0.0.jar&#x0D;&#x0A;     java-client-3.4.0.jar&#x0D;&#x0A;     selenium-java-2.52.0.jar&#x0D;&#x0A;     selenium-server-standalone-2.52.0.jar" description="Copy files" element1="lib/selenium-java-2.52.0-srcs.jar" element2="lib/jsr80-1.0.0.jar" element3="lib/java-client-3.4.0.jar" element4="lib/selenium-java-2.52.0.jar" element5="lib/selenium-server-standalone-2.52.0.jar" files="5" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1466362404492" target="/ExtentReportsTestNG/lib" units="0" version="1.0"/>
+</session>

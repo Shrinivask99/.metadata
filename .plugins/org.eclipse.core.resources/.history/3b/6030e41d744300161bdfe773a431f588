@@ -1,0 +1,11 @@
+package BrowserTest;
+
+import org.openqa.selenium.WebDriver;
+
+public class UploadFileusingAutoit {
+	
+	WebDriver driver;
+	
+	//driver = new 
+
+}

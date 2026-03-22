@@ -1,0 +1,55 @@
+package httpExamples;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+
+import org.apache.http.HttpResponse;
+import org.apache.http.HttpStatus;
+import org.apache.http.HttpVersion;
+import org.apache.http.client.ClientProtocolException;
+import org.apache.http.client.HttpClient;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.methods.CloseableHttpResponse;
+//import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.utils.URIBuilder;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.message.BasicHttpResponse;
+
+public class BasicHttpReq {
+
+	public static void main(String[] args) throws URISyntaxException {
+
+		//CloseableHttpClient HttpCli = HttpClients.createDefault();
+
+		URI uri = new URIBuilder()
+				.setScheme("http")
+				.setHost("www.google.com")
+				.setPath("/search")
+				.setParameter("q", "httpclient")
+				.setParameter("btnG", "Google Search")
+				.setParameter("aq", "f")
+				.setParameter("oq", "")
+				.build();
+		
+		HttpGet httpget = new HttpGet(uri);
+		
+		System.out.println(httpget.getURI());
+		
+		HttpResponse response = new BasicHttpResponse(HttpVersion.HTTP_1_1, HttpStatus.SC_OK, "OK");
+		//HttpGet HGet = new HttpGet("http://www.btc-e.com/tapi");//("http://localhost");
+		
+		/*try {
+			CloseableHttpResponse Hres = HttpCli.execute(httpget);
+			System.out.println("HttpResponse -> "+ Hres);
+		} catch (ClientProtocolException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}*/
+
+	}
+
+}

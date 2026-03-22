@@ -1,0 +1,49 @@
+package MobileAppTest;
+
+import java.net.URL;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.CapabilityType;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+import io.appium.java_client.android.AndroidDriver;
+
+public class TestAppiumServerStartStop {
+	private AndroidDriver driver = null;
+
+	@SuppressWarnings("rawtypes")
+	@BeforeTest
+	public void setUp() throws Exception {
+		DesiredCapabilities capabilities = new DesiredCapabilities();
+		capabilities.setCapability("deviceName", "bc10d0f4");
+		capabilities.setCapability("platformName", "Android");
+		capabilities.setCapability(CapabilityType.BROWSER_NAME, "Chrome");
+		capabilities.setCapability("platformVersion", "5.0.2");
+		capabilities.setCapability("appPackage", "com.android.chrome");
+		capabilities.setCapability("appActivity","com.google.android.apps.chrome.ChromeTabbedActivity");
+
+		AppiumServerStartStop.appiumStart();
+
+		//driver = new AndroidDriver(new URL("http://127.0.0.1:4723/wd/hub"), capabilities);
+		driver= new AndroidDriver(new URL("http://127.0.0.1:4723/wd/hub"),capabilities);
+	}
+
+	@Test
+	public void testcase_001() throws Exception{
+		driver.get("http://www.google.com");
+
+		/*WebElement keyword = driver.findElementByName("q");
+		keyword.sendKeys("appium");
+		driver.findElement(By.id("btnK")).click();*/
+		Thread.sleep(5000);
+	}
+
+	@AfterTest
+	public void tearDown() throws Exception {
+		driver.quit();
+	}
+}

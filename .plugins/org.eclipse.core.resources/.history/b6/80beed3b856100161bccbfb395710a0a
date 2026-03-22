@@ -1,0 +1,30 @@
+package httpExamples;
+
+import java.io.IOException;
+
+import org.apache.http.HttpResponse;
+import org.apache.http.client.ClientProtocolException;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+
+public class BasicHttpReq {
+
+	public static void main(String[] args) {
+		
+		HttpClient HttpCli = HttpClients.createDefault();
+		HttpGet HGet = new HttpGet("http://www.btc-e.com/tapi");//("http://localhost");
+		try {
+			HttpResponse Hres = HttpCli.execute(HGet);
+			System.out.println("HttpResponse -> "+ Hres);
+		} catch (ClientProtocolException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+	}
+
+}

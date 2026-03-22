@@ -1,0 +1,29 @@
+package httpExamples;
+
+import java.io.IOException;
+
+import org.apache.http.client.ClientProtocolException;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+
+public class BasicHttpReq {
+
+	public static void main(String[] args) {
+		
+		CloseableHttpClient HttpCli = HttpClients.createDefault();
+		HttpGet HGet = new HttpGet("http://localhost");
+		try {
+			CloseableHttpResponse Hres = HttpCli.execute(HGet);
+		} catch (ClientProtocolException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+	}
+
+}
